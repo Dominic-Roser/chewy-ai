@@ -7,9 +7,9 @@ esp32:
     type: esp-idf
 
 logger:
-  api:
-  ota:
-    - platform: esphome
+api:
+ota:
+  - platform: esphome
   
 wifi:
   ssid: !secret wifi_ssid
@@ -26,7 +26,7 @@ speaker:
     i2s_dout_pin: GPIO22
     sample_rate: 48000
 
-media player:
+media_player:
   - platform: speaker
     name: "Office Speaker"
     buffer_size: 100000
