@@ -23,13 +23,14 @@ speaker:
   - platform: i2s_audio
     id: dac_out
     dac_type: external
+    bits_per_sample: 32bit
     i2s_dout_pin: GPIO22
-    sample_rate: 48000
+    sample_rate: 16000
 
 media_player:
   - platform: speaker
     name: "Office Speaker"
-    buffer_size: 100000
+    buffer_size: 30000
     announcement_pipeline:
       speaker: dac_out
-      format: FLAC
+      format: WAV
