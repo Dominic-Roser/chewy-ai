@@ -15,9 +15,6 @@ wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
 
-network:
-  enable_high_performance: false
-
 i2s_audio:
   i2s_lrclk_pin: GPIO25
   i2s_bclk_pin: GPIO26
@@ -30,16 +27,13 @@ speaker:
     i2s_dout_pin: GPIO22
     sample_rate: 16000
     buffer_duration: 100ms
-    timeout: never
 
   - platform: mixer
     id: mixer_out
     output_speaker: dac_out
     source_speakers:
       - id: announcement_input
-        timeout: never
       - id: media_input
-        timeout: never
 
 media_player:
   - platform: speaker
@@ -73,3 +67,8 @@ media_player:
           id: media_input
           decibel_reduction: 0
           duration: 1.0s
+
+sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 30s
