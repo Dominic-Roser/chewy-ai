@@ -31,7 +31,7 @@ services:
       - ./data/piper:/data
   
   music-assistant-server:
-    image: gchr.io/music-assistant/server-latest
+    image: ghcr.io/music-assistant/server:latest
     container_name: music-assistant-server
     restart: unless-stopped
     ports:
@@ -42,6 +42,5 @@ services:
     environment:
       - LOG_LEVEL=info
 
-  volumes:
-    music-assistant-data:  
-  
+volumes:
+  music-assistant-data:
