@@ -36,6 +36,6 @@ voice_assistant:
     - homeassistant.action:
         action: media_player.play_media
         data:
-          entity_id: media_player.01M8JA8REFR8ZTNRJPQHSV8M2T
+          entity_id: media_player.living_room_speaker_office_office_speaker
           media_content_id: !lambda 'return x;'
           media_content_type: music
