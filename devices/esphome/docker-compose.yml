@@ -1,61 +1,47 @@
 services:
-
   homeassistant:
-
     image: ghcr.io/home-assistant/home-assistant:stable
-
     container_name: homeassistant
-
     restart: unless-stopped
-
     ports:
-
       - "8123:8123"
-
     volumes:
-
       - ./data/homeassistant:/config
-
     environment:
-
       TZ: Europe/London
 
- 
-
   whisper:
-
     image: rhasspy/wyoming-whisper
-
     container_name: whisper
-
     restart: unless-stopped
-
     command: --model base-int8 --language en
-
     ports:
-
       - "10300:10300"
-
     volumes:
-
       - ./data/whisper:/data
 
- 
-
   piper:
-
     image: rhasspy/wyoming-piper
-
     container_name: piper
-
     restart: unless-stopped
-
     command: --voice en_US-lessac-medium
-
     ports:
-
       - "10200:10200"
-
     volumes:
-
       - ./data/piper:/data
+  
+  music-assistant-server:
+    image: gchr.io/music-assistant/server-latest
+    container_name: music-assistant-server
+    restart: unless-stopped
+    ports:
+      - "8095:8095"
+      - "8097:8097"
+    volumes:
+      - music-assistant-data:/data
+    environment:
+      - LOG_LEVEL=info
+
+  volumes:
+    music-assistant-data:  
+  
