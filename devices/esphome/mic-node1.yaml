@@ -30,3 +30,12 @@ micro_wake_word:
   models:
     - model: wakeword/chewbacca.json
       id: chewbacca
+
+voice_assistant:
+  on_tts_end:
+    - homeassistant.action:
+        action: media_player.play_media
+        data:
+          entity_id: media_player.01M8JA8REFR8ZTNRJPQHSV8M2T
+          media_content_id: !lambda 'return x;'
+          media_content_type: music
