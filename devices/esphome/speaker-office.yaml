@@ -25,12 +25,44 @@ speaker:
     dac_type: external
     bits_per_sample: 32bit
     i2s_dout_pin: GPIO22
-    sample_rate: 16000
+    sample_rate: 22050
+
+  - platform: mixer
+    id: mixer_out
+    output_speaker: dac_out
+    source_speakers:
+      - id: announcement_input
+      - id: media_input
 
 media_player:
   - platform: speaker
+    id: office_player
     name: "Office Speaker"
     buffer_size: 30000
     announcement_pipeline:
-      speaker: dac_out
+      speaker: announcement_input
       format: WAV
+      sample_rate: 22050
+      num_channels: 1
+    media_pipeline:
+      speaker: media_input
+      format: WAV
+      sample_rate: 22050
+      num_channels: 1
+    on_announcement:
+      - mixer_speaker.apply_ducking:
+          id: media_input
+          decibel_reduction: 20
+          duration: 0.5s
+      - wait_until:
+          condition:
+            media_player.is_announcing:
+          timeout: 5s
+      - wait_until:
+          condition:
+            not:
+              media_player.is_announcing:
+      - mixer_speaker.apply_ducking:
+          id: media_input
+          decibel_reduction: 0
+          duration: 1.0s
