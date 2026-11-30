@@ -42,7 +42,7 @@ media_player:
   - platform: speaker
     id: office_player
     name: "Office Speaker"
-    buffer_size: 50000
+    buffer_size: 30000
     announcement_pipeline:
       speaker: announcement_input
       format: WAV
