@@ -14,7 +14,7 @@ services:
     image: rhasspy/wyoming-whisper
     container_name: whisper
     restart: unless-stopped
-    command: --model base-int8 --language en
+    command: --model small-int8 --language en
     ports:
       - "10300:10300"
     volumes:

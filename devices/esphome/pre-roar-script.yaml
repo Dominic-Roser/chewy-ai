@@ -10,6 +10,7 @@ sequence:
     data:
       media_content_id: media-source://media_source/local/chewie_roar.wav
       media_content_type: music
+      announce: true
   - delay: '00:00:02.8'
   - action: media_player.play_media
     target:
@@ -17,3 +18,4 @@ sequence:
     data:
       media_content_id: '{{ url }}'
       media_content_type: music
+      announce: true

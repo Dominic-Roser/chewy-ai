@@ -1,11 +1,16 @@
-﻿esphome:
+esphome:
   name: speaker-office
 
 esp32:
   board: esp32-s3-devkitc-1
   flash_size: 16MB
+  # Full speed for FLAC decoding and mixing (default on the S3 is 160MHz)
+  cpu_frequency: 240MHz
   framework:
     type: esp-idf
+    sdkconfig_options:
+      CONFIG_ESP32S3_DATA_CACHE_64KB: "y"
+      CONFIG_ESP32S3_DATA_CACHE_LINE_64B: "y"
 
 # ESP32-S3 N16R8: 8MB octal PSRAM. Without this block ESPHome ignores the PSRAM.
 psram:
@@ -20,6 +25,8 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
+  # Mains-powered streaming speaker: keep the radio awake for steady throughput
+  power_save_mode: none
 
 # ESP32-S3 has no GPIO22-25. These pins avoid flash/PSRAM (26-37), USB (19/20) and strapping pins.
 i2s_audio:
@@ -63,9 +70,11 @@ media_player:
     buffer_size: 1000000  # ESPHome's default; lives in PSRAM (was 30000 on the no-PSRAM esp32dev)
     announcement_pipeline:
       speaker: announcement_input
-      format: WAV
-      sample_rate: 16000
-      num_channels: 1
+      # Same format as media: Music Assistant picks from the formats the speaker advertises,
+      # and with a 16 kHz WAV option here it sent all music as 16 kHz WAV.
+      format: FLAC
+      sample_rate: 48000
+      num_channels: 2
     media_pipeline:
       speaker: media_input
       format: FLAC
