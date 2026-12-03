@@ -1,4 +1,4 @@
-esphome:
+﻿esphome:
   name: speaker-office
 
 esp32:
@@ -32,18 +32,29 @@ speaker:
     dac_type: external
     bits_per_sample: 32bit
     i2s_dout_pin: GPIO6
-    sample_rate: 16000
+    sample_rate: 48000
+    channel: stereo
     buffer_duration: 100ms
     timeout: never
 
   - platform: mixer
     id: mixer_out
     output_speaker: dac_out
+    num_channels: 2
     source_speakers:
-      - id: announcement_input
+      - id: announcement_mixer_input
         timeout: never
-      - id: media_input
+      - id: media_mixer_input
         timeout: never
+
+  # Resamplers let announcements (16 kHz mono) and music (48 kHz stereo) share the 48 kHz stereo DAC.
+  - platform: resampler
+    id: announcement_input
+    output_speaker: announcement_mixer_input
+
+  - platform: resampler
+    id: media_input
+    output_speaker: media_mixer_input
 
 media_player:
   - platform: speaker
@@ -57,12 +68,12 @@ media_player:
       num_channels: 1
     media_pipeline:
       speaker: media_input
-      format: WAV
-      sample_rate: 16000
-      num_channels: 1
+      format: FLAC
+      sample_rate: 48000
+      num_channels: 2
     on_announcement:
       - mixer_speaker.apply_ducking:
-          id: media_input
+          id: media_mixer_input
           decibel_reduction: 20
           duration: 0.5s
       - wait_until:
@@ -74,7 +85,7 @@ media_player:
             not:
               media_player.is_announcing:
       - mixer_speaker.apply_ducking:
-          id: media_input
+          id: media_mixer_input
           decibel_reduction: 0
           duration: 1.0s
 
