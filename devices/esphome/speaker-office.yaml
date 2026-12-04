@@ -54,7 +54,8 @@ speaker:
       - id: media_mixer_input
         timeout: never
 
-  # Resamplers let announcements (16 kHz mono) and music (48 kHz stereo) share the 48 kHz stereo DAC.
+  # Both pipelines are 48 kHz stereo, so these normally pass audio straight through;
+  # they convert anything that arrives at another rate before it reaches the mixer.
   - platform: resampler
     id: announcement_input
     output_speaker: announcement_mixer_input
